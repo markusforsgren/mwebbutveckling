@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Se din hemsida</title>
+<meta name="claude:search" content="Ett verktyg där man svarar på några frågor om sitt företag och direkt får ett AI-skapat utkast på en startsida, visat i mobil- och datorvy. Under utkastet kan man boka ett samtal eller välja paket och komma igång. Ljus, varm design med falurött som accentfärg.">
+<meta name="description" content="Svara på några frågor och se ett första utkast på din hemsida på 30 sekunder. Sedan bygger jag den på riktigt, för hand.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#a3321f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Samma identitet som mwebbutveckling.se: varm ljus grund, falurött som enda accent. Formulär vänster, utkastet som bild höger. */
+:root{
+  --bg:#fbf9f6; --soft:#f1ece5; --ink:#1d1a18; --muted:#6b635c; --line:#e3ddd4;
+  --red:#a3321f; --red-soft:#f6e3dc; --on-red:#fff;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171412;--soft:#221e1b;--ink:#f3eee8;--muted:#a89f97;--line:#352f2a;--red:#e0674f;--red-soft:#3a221c;--on-red:#1a0f0c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171412;--soft:#221e1b;--ink:#f3eee8;--muted:#a89f97;--line:#352f2a;--red:#e0674f;--red-soft:#3a221c;--on-red:#1a0f0c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+.in{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:var(--on-red);border:0;border-radius:999px;padding:14px 22px;font-weight:700;text-decoration:none;cursor:pointer;min-height:48px}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top .in{display:flex;justify-content:space-between;align-items:center;padding-block:20px;gap:12px}
+.logo{font:800 22px/1 var(--display);text-decoration:none;white-space:nowrap}.logo b{color:var(--red)}
+.back{font-size:15px;color:var(--muted);text-decoration:none;white-space:nowrap}.back:hover{color:var(--ink)}
+</style>
+<header class="top"><div class="in"><a class="logo" href="/"><b>M</b> Webbutveckling</a><a class="back" href="/">← Till startsidan</a></div></header>
+
+<style>
+.intro{padding-block:20px 28px}
+.intro h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;max-width:16em}
+.intro p{color:var(--muted);margin-top:12px;max-width:36em;font-size:18px}
+.work{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start;padding-bottom:64px}
+form{display:grid;gap:16px;background:var(--soft);border-radius:24px;padding:24px}
+.f{display:grid;gap:6px}
+.f label,.f legend{font-weight:600;font-size:15px;padding:0}
+.f small{color:var(--muted);font-size:13px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
+input:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:500;font-size:15px;min-height:44px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chips label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.sw label{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+.sw label span{width:26px;height:26px;border-radius:50%;display:block}
+.sw label:has(input:checked){background:var(--bg);border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.gdpr{font-size:13px;color:var(--muted)}
+.err{color:var(--red);font-size:14px;font-weight:600}
+.hp{position:absolute;left:-9999px}
+@media (max-width:900px){.work{grid-template-columns:1fr}}
+</style>
+<main class="in">
+  <section class="intro">
+    <h1>Se din hemsida innan den finns</h1>
+    <p>Svara på några frågor, så tar AI fram ett första utkast på 30 sekunder. Gillar du riktningen bygger jag den riktiga sajten för hand.</p>
+  </section>
+
+  <div class="work">
+    <form id="form" name="prototyp" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
+      <input type="hidden" name="form-name" value="prototyp">
+      <p class="hp"><label>Lämna tomt <input name="website" id="website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="f"><label for="namn">Vad heter företaget?</label><input type="text" id="namn" name="namn" maxlength="80" placeholder="T.ex. Bergs Snickeri" autocomplete="organization"></div>
+      <div class="f"><label for="bransch">Vad jobbar ni med?</label><textarea id="bransch" name="bransch" maxlength="300" placeholder="T.ex. Snickeri och renoveringar av kök och badrum"></textarea></div>
+      <div class="f"><label for="kunder">Vilka kunder vill ni nå?</label><input type="text" id="kunder" name="kunder" maxlength="200" placeholder="T.ex. Villaägare som vill renovera"></div>
+      <fieldset class="f"><legend>Ska ni sälja produkter på sajten?</legend>
+        <div class="chips"><label><input type="radio" name="produkter" id="prod-nej" value="nej" checked>Nej</label><label><input type="radio" name="produkter" id="prod-ja" value="ja">Ja</label></div>
+      </fieldset>
+      <div class="f" id="vilkaWrap" hidden><label for="vilka">Vilka produkter?</label><input type="text" id="vilka" name="vilka" maxlength="200" placeholder="T.ex. Handgjorda skärbrädor och knivar"></div>
+      <div class="f"><label for="ort">Var finns ni? <small>valfritt</small></label><input type="text" id="ort" name="ort" maxlength="80" placeholder="T.ex. Falun, eller hela Sverige"></div>
+      <fieldset class="f"><legend>Vilken känsla vill ni ha?</legend>
+        <div class="chips"><label><input type="radio" name="kansla" id="k-stilren" value="stilren" checked>Stilren</label><label><input type="radio" name="kansla" id="k-varm" value="varm">Varm</label><label><input type="radio" name="kansla" id="k-kraftfull" value="kraftfull">Kraftfull</label></div>
+      </fieldset>
+      <fieldset class="f"><legend>Färg</legend>
+        <div class="chips sw" id="swatches"></div>
+      </fieldset>
+      <div class="f"><label for="epost">Din e-post</label><input type="email" id="epost" name="epost" maxlength="120" placeholder="namn@foretag.se" autocomplete="email"><small>Du får utkastet sparat och jag kan höra av mig om du vill gå vidare.</small></div>
+      <input type="hidden" name="farg" id="fargVal">
+      <p class="err" id="err" hidden></p>
+      <button class="btn" type="submit" id="go">Skapa mitt utkast →</button>
+      <p class="gdpr">Dina svar sparas för att jag ska kunna kontakta dig. Läs mer i <a href="integritetspolicy.html">integritetspolicyn</a>.</p>
+    </form>
+
+<style>
+.stage{display:grid;gap:14px;position:sticky;top:20px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .tag{font-size:14px;color:var(--muted)}
+.bar .tag b{color:var(--ink)}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.screen{position:relative;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(40,20,10,.35);border:1px solid var(--line);margin-inline:auto;width:100%;transition:width .35s ease}
+.screen.mob{width:380px;max-width:100%;border-radius:34px;border:8px solid var(--ink)}
+.screen .chrome{display:flex;gap:6px;align-items:center;padding:10px 12px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.screen .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.screen .chrome span{margin-left:8px;background:var(--bg);border-radius:999px;padding:3px 12px}
+.screen.mob .chrome i{display:none}
+iframe{display:block;width:100%;height:620px;border:0;background:#fff}
+.screen.mob iframe{height:680px}
+.busy{position:absolute;inset:40px 0 0;display:grid;place-content:center;gap:14px;text-align:center;background:color-mix(in srgb,var(--bg) 88%,transparent);font-weight:600}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--red);margin:0 auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.demo{font-size:13px;color:var(--muted)}
+</style>
+    <section class="stage" aria-label="Ditt utkast">
+      <div class="bar">
+        <p class="tag" id="tag"><b>Exempel:</b> så här kan ett utkast se ut</p>
+        <div class="seg" role="group" aria-label="Visa som"><button type="button" id="vDesk" aria-pressed="true">Dator</button><button type="button" id="vMob" aria-pressed="false">Mobil</button></div>
+      </div>
+      <div class="screen" id="screen">
+        <div class="chrome"><i></i><i></i><i></i><span id="url">bergssnickeri.se</span></div>
+        <iframe id="frame" title="Utkast på hemsida"></iframe>
+        <div class="busy" id="busy" hidden><div class="spin"></div><span id="busyTxt">Skriver texter…</span></div>
+      </div>
+      <p class="demo" id="demo">Exemplet är påhittat. Ditt utkast skapas utifrån dina svar.</p>
+    </section>
+  </div>
+
+<style>
+.next{background:var(--soft);border-radius:28px;padding:32px;margin-bottom:72px}
+.next h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.next>p{color:var(--muted);margin-top:8px;max-width:40em}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.card{background:var(--bg);border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start}
+.card h3{font-size:24px}
+.card p{color:var(--muted)}
+.pk{display:grid;gap:8px}
+.pk label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px 16px;cursor:pointer;min-height:48px}
+.pk label:has(input:checked){border-color:var(--red);background:var(--red-soft)}
+.pk input{accent-color:var(--red);width:18px;height:18px}
+.pk b{font-family:var(--display)}
+.pk span{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.pk small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.ok{background:var(--red-soft);border-radius:14px;padding:12px 14px;font-weight:600}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.next{padding:22px}}
+</style>
+  <section class="next" id="next" hidden>
+    <h2>Gillar du riktningen?</h2>
+    <p>Utkastet visar idén. Den riktiga sajten bygger jag för hand, med dina texter, bilder och funktioner. Första versionen har du inom 7 dagar.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Boka ett samtal</h3>
+        <p>Vi pratar en kvart om ditt företag. Du får ett fast pris direkt efter. Ditt utkast följer med.</p>
+        <form id="callForm" name="prototyp-samtal" method="POST" data-netlify="true" novalidate style="background:none;padding:0;gap:10px">
+          <input type="hidden" name="form-name" value="prototyp-samtal">
+          <input type="hidden" name="sammanfattning" id="sum">
+          <div class="f"><label for="tel">Ditt telefonnummer</label><input type="tel" id="tel" name="telefon" autocomplete="tel" placeholder="070-123 45 67"></div>
+          <button class="btn" type="submit">Ring mig</button>
+          <p class="ok" id="callOk" hidden>Tack! Jag ringer dig inom en arbetsdag.</p>
+        </form>
+        <p style="font-size:15px">Eller ring själv: <b>070-350 76 99</b></p>
+      </div>
+      <div class="card">
+        <h3>Kom igång direkt</h3>
+        <p>Välj paket och betala halva priset i handpenning. Resten betalar du när sajten är klar.</p>
+        <div class="pk" id="pk"></div>
+        <a class="btn line" id="payBtn" href="#" target="_blank" rel="noopener">Betala handpenning →</a>
+        <p class="ok" id="payNote" hidden>Kortbetalning öppnar snart. Boka ett samtal så lägger jag upp allt åt dig.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:15px}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+<footer><div class="in"><span>M Webbutveckling · Markus Forsgren · Tel 070-350 76 99 · Godkänd för F-skatt</span><a href="integritetspolicy.html">Integritetspolicy</a></div></footer>
+
+<script>
+{
+/* ===== Inställningar: klistra in dina Stripe-betalningslänkar här ===== */
+const STRIPE = { start: "", foretag: "", plus: "" };
+const PKG = [
+  {id:"start",   n:"Start",   d:"En sida med allt det viktiga", p:4900},
+  {id:"foretag", n:"Företag", d:"Upp till 5 sidor och Google-hjälp", p:9900},
+  {id:"plus",    n:"Plus",    d:"Upp till 10 sidor, adminpanel, inloggning", p:18900}
+];
+const COLORS = [
+  {id:"skog",   n:"Skogsgrön", c:"#2f5d46"},
+  {id:"hav",    n:"Havsblå",   c:"#1f4e79"},
+  {id:"tegel",  n:"Tegelröd",  c:"#a3321f"},
+  {id:"senap",  n:"Senap",     c:"#b8860b"},
+  {id:"plommon",n:"Plommon",   c:"#6b2d5c"},
+  {id:"kol",    n:"Kol",       c:"#2b2b2b"}
+];
+const THEMES = {
+  stilren:   {font:"Manrope:wght@500;700;800", head:"Manrope", body:"Manrope", r:"10px", bg:"#ffffff", soft:"#f4f5f7", ink:"#14171a", weight:800},
+  varm:      {font:"Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700", head:"Fraunces", body:"Nunito Sans", r:"22px", bg:"#fbf7f1", soft:"#f2ebe0", ink:"#2a2119", weight:700},
+  kraftfull: {font:"Archivo:wght@400;600;800;900", head:"Archivo", body:"Archivo", r:"4px", bg:"#ffffff", soft:"#eef0ee", ink:"#0d0f0e", weight:900}
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kr = n => n.toLocaleString("sv-SE") + " kr";
+const slug = s => (s||"").toLowerCase().replace(/å|ä/g,"a").replace(/ö/g,"o").replace(/[^a-z0-9]+/g,"").slice(0,24) || "dittforetag";
+const LIVE = /mwebbutveckling\.se$|netlify\.app$/.test(location.hostname);
+
+/* färgval och paket */
+$("swatches").innerHTML = COLORS.map((c,i)=>`<label title="${c.n}"><input type="radio" name="fargval" id="f-${c.id}" value="${c.id}" ${i===0?"checked":""} aria-label="${c.n}"><span style="background:${c.c}"></span></label>`).join("");
+$("pk").innerHTML = PKG.map((p,i)=>`<label><input type="radio" name="paket" id="p-${p.id}" value="${p.id}" ${i===1?"checked":""}><span><b>${p.n}</b><small>${p.d}</small></span><span>${kr(p.p/2)}</span></label>`).join("");
+document.querySelectorAll('input[name=produkter]').forEach(r=>r.addEventListener("change",()=>{$("vilkaWrap").hidden=$("prod-ja").checked===false}));
+
+function answers(){
+  const g = n => document.querySelector(`input[name=${n}]:checked`)?.value;
+  return { namn:$("namn").value.trim(), bransch:$("bransch").value.trim(), kunder:$("kunder").value.trim(),
+    produkter:g("produkter")==="ja", vilka:$("vilka").value.trim(), ort:$("ort").value.trim(),
+    kansla:g("kansla")||"stilren", farg:g("fargval")||"skog", epost:$("epost").value.trim(), website:$("website").value };
+}
+
+/* Lokal reserv: används i förhandsvisningen och om AI-tjänsten inte svarar */
+function localSpec(a){
+  const b = a.bransch.replace(/\.$/,"") || "Vi hjälper dig";
+  const k = a.kunder || "dig som vill ha det gjort ordentligt";
+  const ort = a.ort ? ` i ${a.ort}` : "";
+  const words = b.split(/,| och /).map(s=>s.trim()).filter(Boolean).slice(0,3);
+  while(words.length<3) words.push(["Personlig service","Fast pris","Snabb återkoppling"][words.length]);
+  return {
+    headline: a.produkter ? `${a.vilka || "Produkter"} som håller` : `${b.charAt(0).toUpperCase()+b.slice(1)}${ort}`,
+    subheadline: `${a.namn || "Vi"} hjälper ${k.charAt(0).toLowerCase()+k.slice(1)}. Enkelt, tydligt och med kvalitet i varje steg.`,
+    cta: a.produkter ? "Se sortimentet" : "Begär offert",
+    services: words.map(w=>({title: w.charAt(0).toUpperCase()+w.slice(1), text:`Vi tar hand om ${w.toLowerCase()} från start till mål, med tydliga besked och utan överraskningar.`})),
+    products: a.produkter ? [1,2,3].map(i=>({name:`${(a.vilka||"Produkt").split(/,| och /)[0].trim()} ${["Classic","Plus","Premium"][i-1]}`, price:`${[299,449,699][i-1]} kr`})) : [],
+    usps: ["Snabba svar, oftast samma dag","Tydliga priser innan vi börjar","Lokalt och personligt"],
+    about: `${a.namn || "Vi"} startade med en enkel idé: att göra det ${a.kansla==="kraftfull"?"rejält":"enkelt och tryggt"} för våra kunder. Hör av dig så berättar vi mer.`
+  };
+}
+
+/* Bygger utkastet som en egen liten sida i ramen */
+function render(a, s){
+  const t = THEMES[a.kansla] || THEMES.stilren;
+  const acc = (COLORS.find(c=>c.id===a.farg)||COLORS[0]).c;
+  const name = esc(a.namn || "Ditt företag");
+  const prods = (s.products||[]).slice(0,3);
+  const html = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${t.font}&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:${t.bg};color:${t.ink};font:16px/1.55 "${t.body}",system-ui,sans-serif}
+h1,h2,h3{font-family:"${t.head}",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+.w{max-width:1100px;margin:0 auto;padding:0 24px}
+.draft{background:${t.ink};color:${t.bg};font-size:12px;text-align:center;padding:6px 12px;opacity:.85}
+nav .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+nav b{font-family:"${t.head}";font-size:20px;font-weight:${t.weight}}nav span{display:flex;gap:20px;font-size:14px;opacity:.75}
+.hero{background:${acc};color:#fff;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;padding-block:64px}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:${t.weight}}
+.hero p{margin-top:14px;font-size:18px;opacity:.92;max-width:32em}
+.btn{display:inline-block;margin-top:24px;background:#fff;color:${acc};font-weight:700;padding:14px 24px;border-radius:${t.r};text-decoration:none}
+.art{aspect-ratio:4/3;border-radius:${t.r};background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.05));position:relative}
+.art::before{content:"";position:absolute;inset:18% 14% auto auto;width:42%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.35)}
+.art::after{content:"";position:absolute;left:12%;bottom:14%;width:56%;height:22%;border-radius:${t.r};background:rgba(255,255,255,.22)}
+section{padding-block:56px}h2{font-size:clamp(26px,3.4vw,36px);font-weight:${t.weight};margin-bottom:24px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.c{background:${t.soft};border-radius:${t.r};padding:22px}.c h3{font-size:19px;margin-bottom:8px}.c p{opacity:.8;font-size:15px;margin:0}
+.c .ph{aspect-ratio:1;border-radius:${t.r};background:${acc};opacity:.85;margin-bottom:14px}
+.c .pr{font-weight:700;color:${acc};margin-top:6px}
+.u{display:flex;flex-wrap:wrap;gap:12px}.u span{border:2px solid ${acc};color:${acc};border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+.ab{background:${t.soft}}.ab p{max-width:40em;font-size:17px}
+footer{background:${t.ink};color:${t.bg};padding:28px 0;font-size:14px}
+@media(max-width:640px){.hero .w{grid-template-columns:1fr;padding-block:44px}.art{display:none}.g{grid-template-columns:1fr}nav span{display:none}}
+</style>
+<div class="draft">Utkast skapat med mwebbutveckling.se</div>
+<nav><div class="w"><b>${name}</b><span><a>${prods.length?"Butik":"Tjänster"}</a><a>Om oss</a><a>Kontakt</a></span></div></nav>
+<div class="hero"><div class="w"><div><h1>${esc(s.headline)}</h1><p>${esc(s.subheadline)}</p><a class="btn">${esc(s.cta)}</a></div><div class="art"></div></div></div>
+${prods.length?`<section><div class="w"><h2>Populärt just nu</h2><div class="g">${prods.map(p=>`<div class="c"><div class="ph"></div><h3>${esc(p.name)}</h3><p class="pr">${esc(p.price)}</p></div>`).join("")}</div></div></section>`:""}
+<section><div class="w"><h2>${prods.length?"Därför väljer kunder oss":"Det här hjälper vi till med"}</h2><div class="g">${(s.services||[]).slice(0,3).map(x=>`<div class="c"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div></div></section>
+<section style="padding-top:0"><div class="w"><div class="u">${(s.usps||[]).slice(0,3).map(u=>`<span>✓ ${esc(u)}</span>`).join("")}</div></div></section>
+<section class="ab"><div class="w"><h2>Om ${name}</h2><p>${esc(s.about)}</p></div></section>
+<footer><div class="w">${name}${a.ort?` · ${esc(a.ort)}`:""} · Kontakta oss</div></footer>`;
+  $("frame").srcdoc = html;
+  $("url").textContent = slug(a.namn) + ".se";
+}
+
+/* visa som dator / mobil */
+function view(m){$("screen").classList.toggle("mob",m);$("vMob").setAttribute("aria-pressed",m);$("vDesk").setAttribute("aria-pressed",!m)}
+$("vDesk").onclick=()=>view(false); $("vMob").onclick=()=>view(true);
+
+/* exempel vid start */
+const sample = {namn:"Bergs Snickeri", bransch:"Snickeri, köksrenoveringar och badrum", kunder:"Villaägare som vill renovera", produkter:false, vilka:"", ort:"Falun", kansla:"varm", farg:"skog"};
+render(sample, localSpec(sample));
+
+let last = null;
+async function getSpec(a){
+  if(!LIVE) { await new Promise(r=>setTimeout(r,1400)); return {spec:localSpec(a), demo:true}; }
+  try{
+    const r = await fetch("/.netlify/functions/prototyp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(a)});
+    const j = await r.json();
+    if(!r.ok || j.error) throw new Error(j.error||"fel");
+    return {spec:j, demo:false};
+  }catch(e){ return {spec:localSpec(a), demo:true}; }
+}
+function saveLead(a){
+  if(!LIVE) return;
+  $("fargVal").value = a.farg;
+  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData($("form"))).toString()}).catch(()=>{});
+}
+const steps = ["Läser dina svar…","Skriver texter…","Väljer färger och typsnitt…","Bygger sidan…"];
+$("form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const a = answers();
+  const bad = !a.namn ? "Skriv företagets namn." : !a.bransch ? "Berätta kort vad ni jobbar med." : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.epost) ? "Skriv en e-postadress som fungerar." : "";
+  $("err").textContent = bad; $("err").hidden = !bad; if(bad) return;
+  if(a.website) return;
+  $("go").disabled = true; $("busy").hidden = false;
+  let i=0; const tick=setInterval(()=>{$("busyTxt").textContent=steps[Math.min(++i,steps.length-1)]},900);
+  $("busyTxt").textContent = steps[0];
+  saveLead(a);
+  const {spec, demo} = await getSpec(a);
+  clearInterval(tick); $("busy").hidden = true; $("go").disabled = false;
+  last = {a, spec}; render(a, spec);
+  $("tag").innerHTML = `<b>Ditt utkast:</b> ${esc(a.namn)}`;
+  $("demo").textContent = demo ? (LIVE ? "AI-tjänsten svarade inte, så det här är en enklare version. Prova igen om en stund." : "Förhandsvisning: på mwebbutveckling.se skriver AI texterna utifrån dina svar.") : "Texterna är skrivna av AI utifrån dina svar. Den riktiga sajten skriver vi tillsammans.";
+  $("go").textContent = "Gör ett nytt utkast →";
+  $("next").hidden = false;
+  if(innerWidth < 900) $("screen").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* samtal */
+$("callForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  if(!$("tel").value.trim()) { $("tel").focus(); return; }
+  const a = last?.a || {};
+  $("sum").value = `${a.namn||""} | ${a.bransch||""} | Kunder: ${a.kunder||""} | Produkter: ${a.produkter?"ja – "+(a.vilka||""):"nej"} | ${a.kansla||""}/${a.farg||""} | ${a.epost||""}`;
+  if(LIVE) fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData($("callForm"))).toString()}).catch(()=>{});
+  $("callOk").hidden = false; e.target.querySelector("button").hidden = true;
+});
+
+/* betalning */
+function pay(){
+  const id = document.querySelector("input[name=paket]:checked")?.value || "foretag";
+  const url = STRIPE[id];
+  $("payBtn").href = url || "#"; $("payNote").hidden = !!url || $("payNote").hidden;
+  return url;
+}
+$("pk").addEventListener("change", pay); pay();
+$("payBtn").addEventListener("click", e=>{ if(!pay()){ e.preventDefault(); $("payNote").hidden=false; } });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
