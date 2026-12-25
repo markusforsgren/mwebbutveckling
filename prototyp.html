@@ -67,6 +67,13 @@ textarea{min-height:84px;resize:vertical}
 .sw label span{width:26px;height:26px;border-radius:50%;display:block}
 .sw label:has(input:checked){background:var(--bg);border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
 .gdpr{font-size:13px;color:var(--muted)}
+.drop{display:flex;align-items:center;justify-content:center;min-height:56px;border:2px dashed var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-weight:500;font-size:15px;color:var(--muted);text-align:center;padding:10px}
+.drop:hover{border-color:var(--ink);color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.thumbs div{position:relative;width:72px;height:72px;border-radius:12px;background-size:cover;background-position:center;border:1px solid var(--line)}
+.thumbs button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:14px;line-height:1}
 .err{color:var(--red);font-size:14px;font-weight:600}
 .hp{position:absolute;left:-9999px}
 @media (max-width:900px){.work{grid-template-columns:1fr}}
@@ -74,7 +81,7 @@ textarea{min-height:84px;resize:vertical}
 <main class="in">
   <section class="intro">
     <h1>Se din hemsida innan den finns</h1>
-    <p>Svara på några frågor, så tar AI fram ett första utkast på 30 sekunder. Gillar du riktningen bygger jag den riktiga sajten för hand.</p>
+    <p>Svara på några frågor och lägg till egna bilder om du vill, så tar AI fram ett första utkast på 30 sekunder. Gillar du riktningen bygger jag den riktiga sajten för hand.</p>
   </section>
 
   <div class="work">
@@ -95,6 +102,10 @@ textarea{min-height:84px;resize:vertical}
       <fieldset class="f"><legend>Färg</legend>
         <div class="chips sw" id="swatches"></div>
       </fieldset>
+      <div class="f"><label for="bilder">Bilder <small>valfritt, upp till 3</small></label>
+        <label class="drop" for="bilder"><input type="file" id="bilder" accept="image/*" multiple><span>Välj bilder från mobilen eller datorn</span></label>
+        <div class="thumbs" id="thumbs"></div>
+        <small>Till exempel logga, din verksamhet eller dina produkter. Bilderna stannar i din webbläsare.</small></div>
       <div class="f"><label for="epost">Din e-post</label><input type="email" id="epost" name="epost" maxlength="120" placeholder="namn@foretag.se" autocomplete="email"><small>Du får utkastet sparat och jag kan höra av mig om du vill gå vidare.</small></div>
       <input type="hidden" name="farg" id="fargVal">
       <p class="err" id="err" hidden></p>
@@ -216,6 +227,30 @@ const kr = n => n.toLocaleString("sv-SE") + " kr";
 const slug = s => (s||"").toLowerCase().replace(/å|ä/g,"a").replace(/ö/g,"o").replace(/[^a-z0-9]+/g,"").slice(0,24) || "dittforetag";
 const LIVE = /mwebbutveckling\.se$|netlify\.app$/.test(location.hostname);
 
+/* bilder: förminskas i webbläsaren och skickas aldrig iväg */
+let IMGS = [];
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = ()=>{ const m = 1400, k = Math.min(1, m/Math.max(im.width,im.height));
+      const c = document.createElement("canvas"); c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg",.82)); };
+    im.onerror = ()=>{ URL.revokeObjectURL(url); rej(); };
+    im.src = url;
+  });
+}
+function thumbs(){
+  $("thumbs").innerHTML = IMGS.map((d,i)=>`<div style="background-image:url(${d})"><button type="button" data-i="${i}" aria-label="Ta bort bild ${i+1}">×</button></div>`).join("");
+  document.querySelector(".drop span").textContent = IMGS.length>=3 ? "Max 3 bilder" : IMGS.length ? "Lägg till fler bilder" : "Välj bilder från mobilen eller datorn";
+}
+$("bilder").addEventListener("change", async e=>{
+  for(const f of [...e.target.files]){ if(IMGS.length>=3) break; if(!f.type.startsWith("image/")) continue;
+    try{ IMGS.push(await shrink(f)); }catch{} }
+  e.target.value = ""; thumbs();
+  if(last) render(last.a, last.spec);
+});
+$("thumbs").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; IMGS.splice(+b.dataset.i,1); thumbs(); if(last) render(last.a,last.spec); });
+
 /* färgval och paket */
 $("swatches").innerHTML = COLORS.map((c,i)=>`<label title="${c.n}"><input type="radio" name="fargval" id="f-${c.id}" value="${c.id}" ${i===0?"checked":""} aria-label="${c.n}"><span style="background:${c.c}"></span></label>`).join("");
 $("pk").innerHTML = PKG.map((p,i)=>`<label><input type="radio" name="paket" id="p-${p.id}" value="${p.id}" ${i===1?"checked":""}><span><b>${p.n}</b><small>${p.d}</small></span><span>${kr(p.p/2)}</span></label>`).join("");
@@ -252,6 +287,8 @@ function render(a, s){
   const acc = (COLORS.find(c=>c.id===a.farg)||COLORS[0]).c;
   const name = esc(a.namn || "Ditt företag");
   const prods = (s.products||[]).slice(0,3);
+  const pool = IMGS.length>1 ? IMGS.slice(1).concat(IMGS[0]) : IMGS;
+  const pimg = i => pool.length ? `style="background-image:url(${pool[i%pool.length]});background-size:cover;background-position:center;opacity:1"` : "";
   const html = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${t.font}&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:${t.bg};color:${t.ink};font:16px/1.55 "${t.body}",system-ui,sans-serif}
@@ -268,6 +305,8 @@ nav b{font-family:"${t.head}";font-size:20px;font-weight:${t.weight}}nav span{di
 .art{aspect-ratio:4/3;border-radius:${t.r};background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.05));position:relative}
 .art::before{content:"";position:absolute;inset:18% 14% auto auto;width:42%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.35)}
 .art::after{content:"";position:absolute;left:12%;bottom:14%;width:56%;height:22%;border-radius:${t.r};background:rgba(255,255,255,.22)}
+.art.img{background-size:cover;background-position:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}.art.img::before,.art.img::after{display:none}
+.abw{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}.abw .pic{aspect-ratio:4/3;border-radius:${t.r};background-size:cover;background-position:center}
 section{padding-block:56px}h2{font-size:clamp(26px,3.4vw,36px);font-weight:${t.weight};margin-bottom:24px}
 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .c{background:${t.soft};border-radius:${t.r};padding:22px}.c h3{font-size:19px;margin-bottom:8px}.c p{opacity:.8;font-size:15px;margin:0}
@@ -276,15 +315,15 @@ section{padding-block:56px}h2{font-size:clamp(26px,3.4vw,36px);font-weight:${t.w
 .u{display:flex;flex-wrap:wrap;gap:12px}.u span{border:2px solid ${acc};color:${acc};border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
 .ab{background:${t.soft}}.ab p{max-width:40em;font-size:17px}
 footer{background:${t.ink};color:${t.bg};padding:28px 0;font-size:14px}
-@media(max-width:640px){.hero .w{grid-template-columns:1fr;padding-block:44px}.art{display:none}.g{grid-template-columns:1fr}nav span{display:none}}
+@media(max-width:640px){.hero .w{grid-template-columns:1fr;padding-block:44px}.art{display:none}.art.img{display:block;aspect-ratio:16/10}.abw{grid-template-columns:1fr}.g{grid-template-columns:1fr}nav span{display:none}}
 </style>
 <div class="draft">Utkast skapat med mwebbutveckling.se</div>
 <nav><div class="w"><b>${name}</b><span><a>${prods.length?"Butik":"Tjänster"}</a><a>Om oss</a><a>Kontakt</a></span></div></nav>
-<div class="hero"><div class="w"><div><h1>${esc(s.headline)}</h1><p>${esc(s.subheadline)}</p><a class="btn">${esc(s.cta)}</a></div><div class="art"></div></div></div>
-${prods.length?`<section><div class="w"><h2>Populärt just nu</h2><div class="g">${prods.map(p=>`<div class="c"><div class="ph"></div><h3>${esc(p.name)}</h3><p class="pr">${esc(p.price)}</p></div>`).join("")}</div></div></section>`:""}
+<div class="hero"><div class="w"><div><h1>${esc(s.headline)}</h1><p>${esc(s.subheadline)}</p><a class="btn">${esc(s.cta)}</a></div>${IMGS[0]?`<div class="art img" style="background-image:url(${IMGS[0]})"></div>`:`<div class="art"></div>`}</div></div>
+${prods.length?`<section><div class="w"><h2>Populärt just nu</h2><div class="g">${prods.map((p,i)=>`<div class="c"><div class="ph" ${pimg(i)}></div><h3>${esc(p.name)}</h3><p class="pr">${esc(p.price)}</p></div>`).join("")}</div></div></section>`:""}
 <section><div class="w"><h2>${prods.length?"Därför väljer kunder oss":"Det här hjälper vi till med"}</h2><div class="g">${(s.services||[]).slice(0,3).map(x=>`<div class="c"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div></div></section>
 <section style="padding-top:0"><div class="w"><div class="u">${(s.usps||[]).slice(0,3).map(u=>`<span>✓ ${esc(u)}</span>`).join("")}</div></div></section>
-<section class="ab"><div class="w"><h2>Om ${name}</h2><p>${esc(s.about)}</p></div></section>
+<section class="ab"><div class="w">${IMGS[1]?`<div class="abw"><div><h2>Om ${name}</h2><p>${esc(s.about)}</p></div><div class="pic" style="background-image:url(${IMGS[1]})"></div></div>`:`<h2>Om ${name}</h2><p>${esc(s.about)}</p>`}</div></section>
 <footer><div class="w">${name}${a.ort?` · ${esc(a.ort)}`:""} · Kontakta oss</div></footer>`;
   $("frame").srcdoc = html;
   $("url").textContent = slug(a.namn) + ".se";
@@ -339,7 +378,7 @@ $("callForm").addEventListener("submit", e=>{
   e.preventDefault();
   if(!$("tel").value.trim()) { $("tel").focus(); return; }
   const a = last?.a || {};
-  $("sum").value = `${a.namn||""} | ${a.bransch||""} | Kunder: ${a.kunder||""} | Produkter: ${a.produkter?"ja – "+(a.vilka||""):"nej"} | ${a.kansla||""}/${a.farg||""} | ${a.epost||""}`;
+  $("sum").value = `${a.namn||""} | ${a.bransch||""} | Kunder: ${a.kunder||""} | Produkter: ${a.produkter?"ja – "+(a.vilka||""):"nej"} | ${a.kansla||""}/${a.farg||""} | ${IMGS.length} bilder | ${a.epost||""}`;
   if(LIVE) fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData($("callForm"))).toString()}).catch(()=>{});
   $("callOk").hidden = false; e.target.querySelector("button").hidden = true;
 });
